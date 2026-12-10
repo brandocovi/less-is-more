@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Less Is More plugin logo">
+  <!-- ~10% empty outer margin (26px) baked in for Marketplace and card frames -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="#0F172A" stroke="#64748B" stroke-opacity="0.45" stroke-width="4" />
+
+  <!-- Whisper-thin top header line + live status dot -->
+  <circle cx="64" cy="64" r="6" fill="#34D399" />
+  <rect x="82" y="60" width="54" height="8" rx="4" fill="#94A3B8" fill-opacity="0.65" />
+  <line x1="48" y1="86" x2="208" y2="86" stroke="#334155" stroke-width="2" />
+
+  <!-- Generous open calm space: a single quiet focal mark (minimalist minus/calm horizon) -->
+  <rect x="92" y="124" width="72" height="10" rx="5" fill="#F8FAFC" />
+
+  <!-- Anchored bottom command/prompt pill: power on demand -->
+  <rect x="50" y="166" width="156" height="38" rx="19" fill="#1E293B" stroke="#475569" stroke-width="2.5" />
+  <rect x="68" y="181" width="66" height="8" rx="4" fill="#CBD5E1" fill-opacity="0.7" />
+  <circle cx="187" cy="185" r="12" fill="#38BDF8" />
+  <path d="M187 190V180M187 180L183 184M187 180L191 184" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

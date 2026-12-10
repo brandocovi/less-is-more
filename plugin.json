@@ -1,0 +1,18 @@
+{
+  "name": "less-is-more",
+  "displayName": "Less Is More",
+  "version": "1.0.0",
+  "description": "Keep pages and apps calm, chat-clean, and never over-built — with rich cards, tables, tools, and overlays appearing only when you call on them.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a calm, chat-clean app shell where rich tools appear only on demand",
+    "Audit this page for UI clutter and simplify it without losing any features",
+    "Right-size the stack and scope for this new web app before we write code"
+  ],
+  "author": {
+    "name": "BrandoCovi",
+    "url": "https://github.com/BrandoCovi"
+  },
+  "homepage": "https://github.com/BrandoCovi/less-is-more",
+  "repository": "https://github.com/BrandoCovi/less-is-more"
+}

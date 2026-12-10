@@ -1,0 +1,24 @@
+{
+  "name": "less-is-more",
+  "version": "1.0.0",
+  "description": "Keep pages and apps calm, chat-clean, and never over-built — with rich cards, tables, tools, and overlays appearing only when you call on them.",
+  "author": {
+    "name": "BrandoCovi",
+    "url": "https://github.com/BrandoCovi"
+  },
+  "homepage": "https://github.com/BrandoCovi/less-is-more",
+  "repository": "https://github.com/BrandoCovi/less-is-more",
+  "license": "MIT",
+  "keywords": [
+    "less-is-more",
+    "minimalism",
+    "ui-design",
+    "ux",
+    "calm-ui",
+    "progressive-disclosure",
+    "anti-bloat",
+    "frontend",
+    "web-design",
+    "mobile-first"
+  ]
+}

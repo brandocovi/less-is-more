@@ -1,0 +1,6 @@
+{
+  "name": "less-is-more",
+  "version": "1.0.0",
+  "description": "Keep pages and apps calm, chat-clean, and never over-built — with rich cards, tables, tools, and overlays appearing only when you call on them.",
+  "contextFileName": "rules/AGENTS.md"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "less-is-more-marketplace",
+  "owner": {
+    "name": "BrandoCovi",
+    "url": "https://github.com/BrandoCovi"
+  },
+  "metadata": {
+    "description": "Less Is More — Calm Surface, Power On Demand plugin for building ultra-clean, un-bloated pages and apps.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "less-is-more",
+      "source": "./",
+      "description": "Keep pages and apps calm, chat-clean, and never over-built — with rich cards, tables, tools, and overlays appearing only when you call on them.",
+      "version": "1.0.0",
+      "author": {
+        "name": "BrandoCovi",
+        "url": "https://github.com/BrandoCovi"
+      },
+      "homepage": "https://github.com/BrandoCovi/less-is-more",
+      "repository": "https://github.com/BrandoCovi/less-is-more",
+      "license": "MIT",
+      "keywords": [
+        "less-is-more",
+        "minimalism",
+        "ui-design",
+        "ux",
+        "progressive-disclosure",
+        "anti-bloat"
+      ]
+    }
+  ]
+}
