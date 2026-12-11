@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Less Is More — Calm Surface, Power On Demand</title>
+  <meta name="description" content="An open-source AI agent plugin for Antigravity, Claude Code, Codex, Cursor, Windsurf, and Gemini CLI. Keep pages and apps quiet by default — summon rich tools only when you call on them." />
+  <link rel="canonical" href="https://brandocovi.github.io/less-is-more/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brandocovi.github.io/less-is-more/" />
+  <meta property="og:title" content="Less Is More — Calm Surface, Power On Demand" />
+  <meta property="og:description" content="AI agent plugin for Antigravity, Claude Code, Codex, Cursor, Windsurf & Gemini CLI. Open calm, summon power on demand." />
+  <meta property="og:image" content="https://brandocovi.github.io/less-is-more/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Less Is More — Calm Surface, Power On Demand" />
+  <meta name="twitter:description" content="AI agent plugin for Antigravity, Claude Code, Codex, Cursor, Windsurf & Gemini CLI. Open calm, summon power on demand." />
+  <meta name="twitter:image" content="https://brandocovi.github.io/less-is-more/assets/og-card.png" />
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: rgba(255, 255, 255, 0.88);
+      --card: #ffffff;
+      --card-soft: #f1f5f9;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --border: rgba(15, 23, 42, 0.11);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --ok: #16a34a;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #080b11;
+      --surface: rgba(14, 19, 29, 0.86);
+      --card: #111827;
+      --card-soft: #1b2434;
+      --code-bg: #05080f;
+      --code-text: #f8fafc;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-ink: #06131f;
+      --ok: #34d399;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Zone 1: Whisper-Thin Header */
+    .whisper-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.015em;
+    }
+    .brand img {
+      width: 26px;
+      height: 26px;
+      display: block;
+      border-radius: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill:active { transform: translateY(1px); }
+
+    /* Zone 2: Serene Center Stage */
+    .stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px calc(32px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.2vw, 3.05rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    .lead {
+      margin: 0;
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: clamp(0.97rem, 2.2vw, 1.06rem);
+    }
+
+    /* Single Focused Install Card */
+    .install-card {
+      width: 100%;
+      margin-top: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1 1 auto;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab:hover { color: var(--text); }
+    .tab[aria-selected="true"] {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+    }
+    [data-theme="dark"] .tab[aria-selected="true"] {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    #cmdPanel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cmd-box {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 14px 14px 16px;
+      border-radius: 14px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cmd-code {
+      margin: 0;
+      flex: 1;
+      max-width: 100%;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre;
+      scrollbar-width: thin;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    .copy-btn.copied {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+    }
+
+    .cmd-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .cmd-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cmd-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .cmd-link:hover { text-decoration: underline; }
+
+    /* Actions Row: 1 Primary CTA + 2 Quiet Triggers */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 0;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+    .cta-primary:active { transform: translateY(0); }
+
+    .cta-quiet {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    /* Whisper Footer */
+    .quiet-foot {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .quiet-foot a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .quiet-foot a:hover { color: var(--text); text-decoration: underline; }
+
+    /* On-Demand Native Dialog Sheets */
+    dialog {
+      width: min(500px, calc(100% - 24px));
+      max-height: min(86dvh, 680px);
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .dlg-head h2 { margin: 0; font-size: 1.12rem; letter-spacing: -0.015em; }
+    .dlg-sub { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+    .item-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .item-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .item-desc { font-size: 12.5px; color: var(--muted); }
+
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+    .prompt-btn {
+      text-align: left;
+      font: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .prompt-btn:hover { border-color: var(--accent); }
+
+    .share-url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .share-url-row input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dlg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dlg-foot.end { justify-content: flex-end; }
+
+    /* Inline Toast Feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .desktop-only { display: none !important; }
+      .whisper-bar { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
+      .stage { padding: 24px 14px 20px; }
+      .install-card { padding: 12px; border-radius: 16px; }
+      .tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .tab { text-align: center; padding: 8px 6px; font-size: 12.5px; }
+      .cmd-box { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+      .cmd-code { font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .copy-btn { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header class="whisper-bar">
+    <a class="brand" href="./" aria-label="Less Is More home">
+      <img src="./assets/logo.svg" width="26" height="26" alt="" />
+      <span>Less Is More</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+    <nav class="controls" aria-label="Primary">
+      <a class="pill" href="./demo/">Live Demo</a>
+      <a class="pill desktop-only" href="https://github.com/brandocovi/less-is-more" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" class="pill" id="themeBtn" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span>v1.0.0 · MIT · Free &amp; Open Source</span>
+      </div>
+
+      <h1>Calm Surface, Power On Demand.</h1>
+
+      <p class="lead">
+        An AI agent plugin that keeps pages, apps, and stacks quiet by default — summoning rich cards, tables, and tools only when you call on them.
+      </p>
+
+      <div class="install-card" aria-label="Install Less Is More">
+        <div class="tabs" role="tablist" aria-label="Choose your AI tool">
+          <button type="button" class="tab" role="tab" id="tab-antigravity" data-tool="antigravity" aria-selected="true" aria-controls="cmdPanel">Antigravity</button>
+          <button type="button" class="tab" role="tab" id="tab-claude" data-tool="claude" aria-selected="false" aria-controls="cmdPanel">Claude Code</button>
+          <button type="button" class="tab" role="tab" id="tab-skills" data-tool="skills" aria-selected="false" aria-controls="cmdPanel">Codex / Cursor</button>
+          <button type="button" class="tab" role="tab" id="tab-gemini" data-tool="gemini" aria-selected="false" aria-controls="cmdPanel">Gemini CLI</button>
+        </div>
+
+        <div id="cmdPanel" role="tabpanel" aria-labelledby="tab-antigravity">
+          <div class="cmd-box">
+            <pre class="cmd-code" id="cmdCode"></pre>
+            <button type="button" class="copy-btn" id="copyCmdBtn">Copy</button>
+          </div>
+          <div class="cmd-meta">
+            <span class="cmd-status">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="cmdNote"></span>
+            </span>
+            <a class="cmd-link" id="cmdLink" href="https://github.com/brandocovi/less-is-more" target="_blank" rel="noopener">View repo →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="cta-primary" href="./demo/">Try Live Demo →</a>
+        <button type="button" class="pill cta-quiet" id="insideBtn">What's Inside</button>
+        <button type="button" class="pill cta-quiet" id="shareBtn">Share</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="quiet-foot">
+    <span>MIT License · © 2026 BrandoCovi</span>
+    <a href="https://github.com/brandocovi/less-is-more" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/brandocovi/less-is-more/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release</a>
+    <a href="https://www.skills.sh/brandocovi/less-is-more" target="_blank" rel="noopener">skills.sh</a>
+  </footer>
+
+  <!-- On-Demand: What's Inside -->
+  <dialog id="insideDialog" aria-labelledby="insideTitle">
+    <div class="dlg-head">
+      <h2 id="insideTitle">What's Inside</h2>
+      <span class="item-tag">1 rule · 3 skills · 1 agent</span>
+    </div>
+    <p class="dlg-sub">Lean, low-token components that load on demand across every major AI coding agent.</p>
+    <ul class="item-list">
+      <li class="item-row">
+        <div class="item-top"><span class="item-name">rules/AGENTS.md</span><span class="item-tag">Rule</span></div>
+        <div class="item-desc">Always-on guardrails stopping dashboard bloat, permanent sidebars, and over-engineering.</div>
+      </li>
+      <li class="item-row">
+        <div class="item-top"><span class="item-name">calm-surface-architecture</span><span class="item-tag">Skill</span></div>
+        <div class="item-desc">3-Zone Chat-Clean Shell, hard viewport budgets, and native HTML/CSS blueprints.</div>
+      </li>
+      <li class="item-row">
+        <div class="item-top"><span class="item-name">de-bloat-audit</span><span class="item-tag">Skill</span></div>
+        <div class="item-desc">4-move declutter protocol to rescue crowded pages without losing real features.</div>
+      </li>
+      <li class="item-row">
+        <div class="item-top"><span class="item-name">right-size-stack</span><span class="item-tag">Skill</span></div>
+        <div class="item-desc">Scope lock, complexity ladder, and native-first dependency rules before coding.</div>
+      </li>
+      <li class="item-row">
+        <div class="item-top"><span class="item-name">subtraction-reviewer</span><span class="item-tag">Subagent</span></div>
+        <div class="item-desc">Reviews screens strictly through the Less Is More lens and proposes exact cuts.</div>
+      </li>
+    </ul>
+
+    <p class="dlg-sub" style="margin-bottom:8px;font-weight:600;color:var(--text)">Try a prompt (click to copy):</p>
+    <div class="prompt-list">
+      <button type="button" class="prompt-btn" data-prompt="Design a calm, chat-clean app shell where rich tools appear only on demand">“Design a calm, chat-clean app shell where rich tools appear only on demand”</button>
+      <button type="button" class="prompt-btn" data-prompt="Audit this page for UI clutter and simplify it without losing any features">“Audit this page for UI clutter and simplify it without losing any features”</button>
+      <button type="button" class="prompt-btn" data-prompt="Right-size the stack and scope for this new web app before we write code">“Right-size the stack and scope for this new web app before we write code”</button>
+    </div>
+
+    <div class="dlg-foot">
+      <a class="cmd-link" href="https://github.com/brandocovi/less-is-more" target="_blank" rel="noopener">Browse source on GitHub →</a>
+      <form method="dialog"><button class="pill">Done (Esc)</button></form>
+    </div>
+  </dialog>
+
+  <!-- On-Demand: Share Sheet -->
+  <dialog id="shareDialog" aria-labelledby="shareTitle">
+    <div class="dlg-head">
+      <h2 id="shareTitle">Share Less Is More</h2>
+    </div>
+    <p class="dlg-sub">Send one link with live demo access and copy-ready install commands for every tool.</p>
+
+    <div class="share-url-row">
+      <input type="text" id="shareUrlInput" value="https://brandocovi.github.io/less-is-more/" readonly aria-label="Shareable link" />
+      <button type="button" class="pill" id="copyLinkBtn">Copy Link</button>
+    </div>
+
+    <div class="share-actions">
+      <button type="button" class="pill" id="copyAllBtn">Copy All Install Commands</button>
+      <button type="button" class="pill hidden" id="nativeShareBtn">Share via Device…</button>
+    </div>
+
+    <div class="dlg-foot end">
+      <form method="dialog"><button class="pill">Done (Esc)</button></form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SHARE_URL = 'https://brandocovi.github.io/less-is-more/';
+    const TOOLS = {
+      antigravity: {
+        cmd: 'agy plugin install https://github.com/brandocovi/less-is-more',
+        note: 'Direct GitHub install works now in Antigravity CLI',
+        linkText: 'GitHub v1.0.0 →',
+        linkHref: 'https://github.com/brandocovi/less-is-more/releases/tag/v1.0.0'
+      },
+      claude: {
+        cmd: '/plugin marketplace add brandocovi/less-is-more\n/plugin install less-is-more@less-is-more-marketplace',
+        note: 'Live now via Claude Code Plugin Marketplace',
+        linkText: 'View manifest →',
+        linkHref: 'https://github.com/brandocovi/less-is-more/tree/main/.claude-plugin'
+      },
+      skills: {
+        cmd: 'npx skills add brandocovi/less-is-more',
+        note: 'Live & indexed on skills.sh (Codex, Cursor, Windsurf & more)',
+        linkText: 'Open on skills.sh →',
+        linkHref: 'https://www.skills.sh/brandocovi/less-is-more'
+      },
+      gemini: {
+        cmd: 'gemini extensions install https://github.com/brandocovi/less-is-more',
+        note: 'Live now as a Gemini CLI extension',
+        linkText: 'View extension →',
+        linkHref: 'https://github.com/brandocovi/less-is-more/blob/main/gemini-extension.json'
+      }
+    };
+
+    const ALL_INSTALL_SNIPPET = [
+      'Less Is More — Calm Surface, Power On Demand (v1.0.0 · MIT)',
+      'Share & Install: https://brandocovi.github.io/less-is-more/',
+      'Live Demo:       https://brandocovi.github.io/less-is-more/demo/',
+      'GitHub:          https://github.com/brandocovi/less-is-more',
+      '',
+      'Antigravity:     agy plugin install https://github.com/brandocovi/less-is-more',
+      'Claude Code:     /plugin marketplace add brandocovi/less-is-more',
+      'Codex/Cursor:    npx skills add brandocovi/less-is-more',
+      'Gemini CLI:      gemini extensions install https://github.com/brandocovi/less-is-more'
+    ].join('\n');
+
+    const cmdCode = document.getElementById('cmdCode');
+    const cmdNote = document.getElementById('cmdNote');
+    const cmdLink = document.getElementById('cmdLink');
+    const cmdPanel = document.getElementById('cmdPanel');
+    const copyCmdBtn = document.getElementById('copyCmdBtn');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const toast = document.getElementById('toast');
+    let activeTool = 'antigravity';
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(label);
+        return true;
+      }
+    }
+
+    function selectTool(key) {
+      if (!TOOLS[key]) key = 'antigravity';
+      activeTool = key;
+      const item = TOOLS[key];
+      cmdCode.textContent = item.cmd;
+      cmdNote.textContent = item.note;
+      cmdLink.textContent = item.linkText;
+      cmdLink.href = item.linkHref;
+      cmdPanel.setAttribute('aria-labelledby', 'tab-' + key);
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tool === key)));
+      copyCmdBtn.textContent = 'Copy';
+      copyCmdBtn.classList.remove('copied');
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectTool(tab.dataset.tool));
+    });
+
+    const urlTool = new URLSearchParams(location.search).get('tool');
+    selectTool(urlTool || 'antigravity');
+
+    copyCmdBtn.addEventListener('click', async () => {
+      await copyText(TOOLS[activeTool].cmd, 'Install command copied');
+      copyCmdBtn.textContent = 'Copied ✓';
+      copyCmdBtn.classList.add('copied');
+      setTimeout(() => {
+        copyCmdBtn.textContent = 'Copy';
+        copyCmdBtn.classList.remove('copied');
+      }, 1800);
+    });
+
+    // Dialogs (close on backdrop click too)
+    const insideDialog = document.getElementById('insideDialog');
+    const shareDialog = document.getElementById('shareDialog');
+    document.getElementById('insideBtn').addEventListener('click', () => insideDialog.showModal());
+    document.getElementById('shareBtn').addEventListener('click', () => shareDialog.showModal());
+
+    [insideDialog, shareDialog].forEach((dlg) => {
+      dlg.addEventListener('click', (e) => {
+        const rect = dlg.getBoundingClientRect();
+        const outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+        if (outside) dlg.close();
+      });
+    });
+
+    document.querySelectorAll('.prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.prompt, 'Starter prompt copied'));
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      copyText(SHARE_URL, 'Shareable link copied');
+    });
+    document.getElementById('copyAllBtn').addEventListener('click', () => {
+      copyText(ALL_INSTALL_SNIPPET, 'All install commands copied');
+    });
+
+    const nativeShareBtn = document.getElementById('nativeShareBtn');
+    if (navigator.share) {
+      nativeShareBtn.classList.remove('hidden');
+      nativeShareBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: 'Less Is More — Calm Surface, Power On Demand',
+            text: 'AI agent plugin for Antigravity, Claude Code, Codex, Cursor, Windsurf & Gemini CLI.',
+            url: SHARE_URL
+          });
+          shareDialog.close();
+        } catch {}
+      });
+    }
+
+    // Theme toggle (honors saved choice or OS preference)
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeBtn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    }
+    const savedTheme = localStorage.getItem('lim-theme');
+    const initialTheme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(initialTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('lim-theme', next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
