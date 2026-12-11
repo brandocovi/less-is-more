@@ -3,7 +3,7 @@
   "displayName": "Less Is More",
   "version": "1.0.0",
   "description": "Keep pages and apps calm, chat-clean, and never over-built — with rich cards, tables, tools, and overlays appearing only when you call on them.",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Design a calm, chat-clean app shell where rich tools appear only on demand",
     "Audit this page for UI clutter and simplify it without losing any features",
